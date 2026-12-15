@@ -1,48 +1,113 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
-<title>Crew quiz • Preview</title>
-<link rel="icon" href="data:,">
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
+<title>Crew quiz • Entry</title><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#012454,#006e87);min-height:100vh;display:grid;place-items:center;color:white;font:18px/1.5 system-ui,sans-serif}
-main{width:min(86%,480px);padding:32px 0;border-top:6px solid #fffb01}
-b{font-size:14px;letter-spacing:.12em;color:#fffb01}h1{font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.04em;margin:18px 0}p{max-width:38ch}iframe{border:0;position:fixed;inset:0;width:100%;height:100%;background:white}
-</style>
-</head>
-<body>
-<main aria-live="polite"><b>CREW QUIZ</b><h1>Have an invitation?</h1><p>Open the full link your host sent you to play.</p><noscript>Please enable JavaScript to open the quiz.</noscript></main>
+*{box-sizing:border-box}body{margin:0;background:#fcfa04;color:white;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;padding:40px 6vw;overflow:hidden;background:radial-gradient(ellipse at 10% 130%,#109fbd,transparent 60%),linear-gradient(135deg,#021d44,#005888);clip-path:polygon(0 3%,70% 0,99% 0,100% 97%,30% 100%,1% 100%)}
+#gate:before,#gate:after{content:'';position:absolute;width:64vw;aspect-ratio:1;border:1px solid #62cdf348;border-radius:50%;box-shadow:0 0 0 28px #73e1fc09,0 0 0 56px #73e1fc08,0 0 0 84px #73e1fc07;left:-30vw;bottom:-48vw;pointer-events:none}#gate:after{right:-28vw;top:-38vw;left:auto}
+article{position:relative;width:min(960px,100%);display:grid;grid-template-columns:1fr 1.1fr;gap:7%;align-items:center;z-index:1}
+header{transform:rotate(-4deg)}.kicker{font-size:13px;font-weight:800;letter-spacing:.15em}h1{font-size:clamp(54px,6vw,85px);line-height:.94;text-transform:uppercase;letter-spacing:-.06em;margin:.23em 0}em{font-style:normal;color:#fffb00}header p{font-size:17px;max-width:31ch}
+section{background:white;padding:clamp(24px,3vw,40px);box-shadow:0 24px 56px #001b4452;color:#002751;border-top:7px solid #fffb00}
+h2{font-size:30px;letter-spacing:-.04em;line-height:1.08;margin:0 0 20px}button,input{font:inherit;color:inherit;border:none;display:block;width:100%;min-height:48px}
+button{background:#fffb00;font-weight:750;cursor:pointer;padding:12px}button:disabled{ opacity:.6;cursor:wait}
+nav{display:flex;background:#e6f5fc;padding:4px;gap:4px}nav button{background:transparent;font-size:14px;padding:8px;min-height:42px}nav button[aria-pressed=true]{background:#00395c;color:white}
+p{margin:14px 0}.hint{color:#375775;font-size:15px}small{display:block;font-size:13px;margin-top:14px;color:#41617a}
+label{display:block;font-weight:700;font-size:14px;margin:15px 0 5px}input{border:1px solid #91bece;background:#f6fbff;padding:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}button:focus-visible,input:focus{outline:3px solid #00a3cb;outline-offset:2px}
+#request{background:#e4f5fb;color:#005374}#message:not(:empty),#reference:not(:empty){font-size:14px;color:#004467;background:#e6f9fc;margin:13px 0 0;padding:10px 12px;border-left:4px solid #0085ab}#reference:not(:empty){font-weight:bold}#message[data-fail=true]:not(:empty){background:#fff2e8;color:#7f3005;border-color:#ba5604}
+[hidden]{display:none!important}iframe{border:0;position:fixed;inset:0;width:100%;height:100%;background:white;z-index:3}
+@media(max-width:740px){article{max-width:460px;display:block}header{margin:0 8px 26px}h1{font-size:clamp(42px,9vw,56px)}header p{display:none}.kicker{font-size:11px}section{padding:21px}h2{font-size:26px;margin-bottom:15px}nav button{font-size:13px}#gate{padding-block:38px}.hint{font-size:14px}}
+</style></head>
+<body><main id="gate"><article>
+<header><div class="kicker">CREW QUIZ &nbsp; / &nbsp; INVITATION ONLY</div><h1>Ready<br>to <em>play?</em></h1><p>Join the room with your host’s group code or request a code of your own.</p></header>
+<section><h2>Get into the game</h2>
+<nav aria-label="Entry method"><button id="personal" type="button" aria-pressed="true">Individual code</button><button id="group" type="button" aria-pressed="false">Group code</button></nav>
+<p id="help" class="hint"></p>
+<button type="button" id="request">Request an individual code</button>
+<div role="status" id="reference"></div>
+<form id="submitForm"><label for="code" id="label">Individual code</label>
+<input id="code" type="text" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="24" minlength="6" required placeholder="Enter code">
+<button id="enter" type="submit">Enter the quiz →</button></form>
+<div role="status" id="message"></div>
+<small>Switching tabs, refreshing or leaving the game locks it. You’ll need a new individual code to return.</small>
+<small>Internal preview · Adults only</small>
+<noscript>Enable JavaScript to play.</noscript>
+</section></article></main>
 <script>
-const heading=document.querySelector('h1'), note=document.querySelector('p');
-window.addEventListener('hashchange',()=>location.reload());
-async function openQuiz(){
- const fragment=location.hash.slice(1);
- if(!fragment)return;
- heading.textContent='Getting your crew ready…';
- note.textContent='Opening the quiz on your device.';
- try{
-  if(!/^[A-Za-z0-9_-]{43}$/.test(fragment)) throw Error();
-  const raw=Uint8Array.from(atob(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
-  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const response=await fetch('./rounds.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!response.ok)throw Error();
-  const data=new Uint8Array(await response.arrayBuffer());
-  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
-  const frame=document.createElement('iframe');
-  frame.setAttribute('sandbox','allow-scripts');
-  frame.title='Crew quiz';
-  frame.srcdoc=new TextDecoder().decode(html);
-  document.body.replaceChildren(frame);
- }catch{
-  heading.textContent='Quiz unavailable';
-  note.textContent='Check your connection and reopen the complete invitation link, including everything after the #.';
+'use strict';
+if(location.hash)history.replaceState(null,'',location.pathname);
+const el=id=>document.getElementById(id);
+let device='',used=false,busy=false,mode='personal',frame=null,epoch=0,ref='';
+try{
+ device=localStorage.getItem('crew_device')||'';
+ if(!/^[0-9a-f]{48}$/.test(device)){
+  device=Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('');
+  localStorage.setItem('crew_device',device);
  }
+ used=localStorage.getItem('crew_played')==='yes';
+}catch{device=''}
+function notice(text,fail=false){el('message').textContent=text;el('message').dataset.fail=fail}
+function choose(which){
+ if(busy)return;
+ mode=which;
+ const individual=which==='personal';
+ el('personal').setAttribute('aria-pressed',individual);
+ el('group').setAttribute('aria-pressed',!individual);
+ el('request').hidden=!individual;
+ el('reference').hidden=!individual;
+ el('code').value='';
+ el('label').textContent=individual?'Individual code':'Presentation group code';
+ el('help').textContent=individual?'Your host receives the code by email. Tell them your request reference and enter the code they share with you.':'Use the timed code your host shares during the presentation. Each browser can join the group once.';
+ notice('');
+ if(!device)notice('Allow site storage in this browser to request a code.',true);
+ else if(used&&!individual)notice('This browser has already played. Request an individual code to return.',true);
 }
-openQuiz();
-</script>
-</body>
-</html>
+choose('personal');
+el('personal').onclick=()=>choose('personal');el('group').onclick=()=>choose('group');
+function lock(){
+ if(!frame&&!busy)return;
+ epoch++;
+ if(frame){frame.remove();frame=null}
+ busy=false;el('gate').hidden=false;
+ document.querySelectorAll('button,input').forEach(x=>x.disabled=false);
+ choose('personal');notice('Quiz locked. Request a fresh individual code to return.');
+}
+window.addEventListener('pagehide',lock);
+window.addEventListener('pageshow',e=>{if(e.persisted)lock()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)lock()});
+const reasons={setup:'Your host is connecting the code service. Please try again later.',busy:'The service is busy. Please try again shortly.',invalid:'Check your code and try again.',closed:'Group entry is closed. Ask your host or request an individual code.',returning:'This browser has already played. Request a new individual code.',expired:'This code has expired or was already used. Request another one.',limit:'The email limit has been reached. Please contact your host.',mail:'The email could not be sent. Please contact your host.'};
+async function send(action){
+ if(busy||!device||frame)return;
+ if(action==='group'&&used){choose('personal');notice(reasons.returning,true);return}
+ const token=++epoch,code=el('code').value.trim().toUpperCase();
+ if(action!=='request'&&!/^[A-Z0-9]{6,24}$/.test(code)){notice(reasons.invalid,true);return}
+ el('code').value='';busy=true;
+ document.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+ notice(action==='request'?'Requesting a code…':'Checking your code…');
+ try{
+  const {endpoint}=await (await fetch('./service.json',{cache:'no-store'})).json();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint)){notice(reasons.setup,true);return}
+  if(token!==epoch)return;
+  const result=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({device,action,code:action==='request'?'':code}),signal:AbortSignal.timeout(30000)});
+  const data=await result.json();
+  if(token!==epoch)return;
+  if(action==='request'&&data.ref){
+   el('reference').textContent='Your reference · '+data.ref;
+   notice(data.error==='recent'?'You already requested a code. Ask your host for it.':'Sent to your host. Your code will work once within ten minutes.');return
+  }
+  if(!data.key||data.error){notice(reasons[data.error]||reasons.invalid,true);return}
+  used=true;localStorage.setItem('crew_played','yes');el('reference').textContent='';
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(data.key.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  const bytes=new Uint8Array(await (await fetch('./rounds.bin')).arrayBuffer());
+  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+  if(token!==epoch)return;
+  if(document.hidden){lock();return}
+  frame=document.createElement('iframe');frame.title='Crew quiz';frame.setAttribute('sandbox','allow-scripts');
+  frame.srcdoc=new TextDecoder().decode(html);el('gate').hidden=true;document.body.append(frame);notice('');
+ }catch{if(token===epoch)notice('The quiz service could not be reached. Check your connection or ask the host for help.',true)}
+ finally{if(epoch===token){busy=false;document.querySelectorAll('button,input').forEach(x=>x.disabled=false)}}
+}
+el('request').onclick=()=>send('request');
+el('submitForm').onsubmit=e=>{e.preventDefault();send(mode)};
+</script></body></html>
