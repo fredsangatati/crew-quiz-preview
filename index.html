@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
+<title>Crew quiz • Preview</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#012454,#006e87);min-height:100vh;display:grid;place-items:center;color:white;font:18px/1.5 system-ui,sans-serif}
+main{width:min(86%,480px);padding:32px 0;border-top:6px solid #fffb01}
+b{font-size:14px;letter-spacing:.12em;color:#fffb01}h1{font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.04em;margin:18px 0}p{max-width:38ch}iframe{border:0;position:fixed;inset:0;width:100%;height:100%;background:white}
+</style>
+</head>
+<body>
+<main aria-live="polite"><b>CREW QUIZ</b><h1>Have an invitation?</h1><p>Open the full link your host sent you to play.</p><noscript>Please enable JavaScript to open the quiz.</noscript></main>
+<script>
+const heading=document.querySelector('h1'), note=document.querySelector('p');
+window.addEventListener('hashchange',()=>location.reload());
+async function openQuiz(){
+ const fragment=location.hash.slice(1);
+ if(!fragment)return;
+ heading.textContent='Getting your crew ready…';
+ note.textContent='Opening the quiz on your device.';
+ try{
+  if(!/^[A-Za-z0-9_-]{43}$/.test(fragment)) throw Error();
+  const raw=Uint8Array.from(atob(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const response=await fetch('./rounds.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error();
+  const data=new Uint8Array(await response.arrayBuffer());
+  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
+  const frame=document.createElement('iframe');
+  frame.setAttribute('sandbox','allow-scripts');
+  frame.title='Crew quiz';
+  frame.srcdoc=new TextDecoder().decode(html);
+  document.body.replaceChildren(frame);
+ }catch{
+  heading.textContent='Quiz unavailable';
+  note.textContent='Check your connection and reopen the complete invitation link, including everything after the #.';
+ }
+}
+openQuiz();
+</script>
+</body>
+</html>
